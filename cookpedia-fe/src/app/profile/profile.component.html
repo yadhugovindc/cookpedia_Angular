@@ -1,0 +1,14 @@
+
+<app-header></app-header>
+<div class="container">
+  <div>
+    <h3>My Profile</h3>
+    <label>
+      <input type="file" (change)="getFile($event)"/>
+      <img [src]="profileImage" alt="" height="200px" width="200px">
+    </label>
+    <br>
+    <button class="btn btn-success" (click)="uploadProfilePic()">Upload Profile Pic</button>
+  </div>
+</div>
+<app-footer></app-footer>

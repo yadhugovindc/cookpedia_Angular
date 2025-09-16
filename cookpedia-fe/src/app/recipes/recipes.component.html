@@ -1,0 +1,64 @@
+<app-header></app-header>
+<div class="container my-5">
+  <div class="row">
+    <div class="col-lg-4">
+      <div class="container">
+        <h5>Filter</h5>
+        <button class="btn mt-4" (click)="getAllRecipes()">All</button>
+        <br>
+        <button class="btn dropdown-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample"
+          aria-expanded="false" aria-controls="collapseExample">
+          Cuisie Type
+        </button>
+        <div class="collapse" id="collapseExample">
+
+          @for (cuisine of cuisineArray;track $index){
+          <button class="btn" (click)="filterAllRecipes('cuisine',cuisine)"> {{cuisine}}</button>
+          }
+        </div>
+        <br>
+        <button class="btn dropdown-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample1"
+          aria-expanded="false" aria-controls="collapseExample">
+          Meal Type
+        </button>
+        <div class="collapse" id="collapseExample1">
+
+          @for (meal of mealsArray;track $index){
+          <button class="btn" (click)="filterAllRecipes('mealType',meal)"> {{meal}}</button>
+          }
+        </div>
+      </div>
+
+    </div>
+    <div class="col-lg-8">
+      <div class="d-flex justify-content-between align-items-center">
+        <h4>All recipe</h4>
+        <input type="text" class="form-control w-50" placeholder="search with recipe name" [(ngModel)]="searchKey">
+      </div>
+      <div class="row my-5">
+        @if (allRecipes.length>0) {
+        @for (item of allRecipes | search: searchKey |paginate: { itemsPerPage: 6, currentPage: p }; track $index) {
+        <div class="col-lg-4">
+          <div class="p-3">
+            <img [src]="item.image" class="card-img-top" alt="..." (click)="viewRecipe(item._id)">
+            <div class="card-body">
+              <h5 class="card-title"> {{item.name}}</h5>
+            </div>
+          </div>
+        </div>
+        
+        }
+        }
+        @else {
+        <h2 class=" text-danger">No item found</h2>
+        }
+      
+      </div>
+      <div class="d-flex justify-content-center align-items-center">
+          <pagination-controls (pageChange)="p = $event"></pagination-controls>
+      </div>
+
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>
